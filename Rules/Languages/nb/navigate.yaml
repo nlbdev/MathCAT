@@ -176,7 +176,9 @@
                 then: [x: "SpeakIntentName(name(.), $Verbosity, 'nofix')"]
               - else_if: "contains(@data-intent-property, ':silent:')"
                 then: [x: "SpeakIntentName(name(.), $Verbosity, 'silent')"]
-              - else: [x: "SpeakIntentName(name(.), $Verbosity, 'other')"]
+              - else_if: "contains(@data-intent-property, ':other:')"
+                then: [x: "SpeakIntentName(name(.), $Verbosity, 'other')"]
+                else: [x: "SpeakIntentName(name(.), $Verbosity, 'function')"]  # defaults to function
           else:
           - T: "del"         # phrase(the 'part' of the expression)
           - x: "count($Child2D/preceding-sibling::*) + 1"
