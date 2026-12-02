@@ -298,7 +298,7 @@
   - Word: "''"
     # A common fraction (or mixed number) before the unit keeps the unit singular: "ett halvt sekund", "2 og 2 tredjedels, time".
   - SingularFraction: "preceding-sibling::*[not(self::m:mo)][1][
-                        (self::m:fraction and *[1][self::m:mn][not(contains(., $DecimalSeparators)) and text()<20] and *[2][self::m:mn][not(contains(., $DecimalSeparators)) and 2<=text() and text()<=10])
+                        (self::m:fraction and *[1][self::m:mn][not(contains(., $DecimalSeparators)) and text()<100] and *[2][self::m:mn][not(contains(., $DecimalSeparators)) and 2<=text() and text()<=100])
                         or self::m:mrow[descendant::m:mo[.='\u2064']]
                         or self::m:fraction[preceding-sibling::*[1][.='\u2064']]
                       ]"  

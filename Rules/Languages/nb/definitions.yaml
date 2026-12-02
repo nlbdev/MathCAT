@@ -800,8 +800,8 @@
 
     # stop when regularity begins
 - OrdinalFractionalDenominatorsForUnits: {
-         "0": "", "1": "", "2": "todels", "3": "tredjedels", "4": "fjerdedels", "5": "femtedels",
-         "6": "sjettedels", "7": "sjudels", "8": "åttedels", "9": "nidels", "10": "tidels",
+         "0": "", "1": "", "2": "todels", "3": "tredels", "4": "firedels", "5": "femdels",
+         "6": "seksdels", "7": "sjudels", "8": "åttedels", "9": "nidels", "10": "tidels",
     }
 
 # ----------------  Cardinal and Ordinal Numbers  --------------------------
@@ -844,22 +844,24 @@
          "syttende", "attende", "nittende"
     ]
 
-# NORWEGIAN: Should be changed to "", "endeler", "todeler"...Then, for example, the fraction 2/24 will be "2 tjue firedeler"
+# Norwegian: Used for the last part in words like "femtiseksdeler"
 - NumbersOrdinalPluralOnes: [
-         "nullte", "første", "andre", "tredje", "fjerde", "femte", "sjette", "sjuende", "åttende", "niende",
-         "tiende", "ellevte", "tolvte", "trettende", "fjortende", "femtende", "sekstende",
-         "syttende", "attende", "nittende"
+         "nulldeler", "endeler", "todeler", "tredeler", "firedeler", "femdeler", "seksdeler", "sjudeler", "åttedeler", "nideler",
     ]
 
     # stop when regularity begins
+
+    # Norwegian: Used for common-fractions where the numerator is 1, and the denominator is 1-19.
 - NumbersOrdinalFractionalOnes: [
-         "nulldel", "hel", "halv", "tredjedel", "fjerdedel", "femtedel", "sjettedel", "sjudel", "åttedel", "nidel", "tidel", "ellevedel",
+         "nulldel", "hel", "halv", "tredel", "firedel", "femdel", "seksdel", "sjudel", "åttedel", "nidel", "tidel", "ellevedel",
          "tolvdel", "trettendel", "fjortendel", "femtendel", "sekstendel", "syttendel", "attendel", "nittendel"
     ]
 
     # stop when regularity begins
+
+    # Norwegian: Used for common-fractions where the denominator is 1-19.
 - NumbersOrdinalFractionalPluralOnes: [
-         "nulldeler", "hele", "halve", "tredjedeler", "fjerdedeler", "femtedeler", "sjettedeler", "sjudeler", "åttedeler", "nideler",
+         "nulldeler", "hele", "halve", "tredeler", "firedeler", "femdeler", "seksdeler", "sjudeler", "åttedeler", "nideler",
          "tideler", "ellevedeler", "tolvdeler", "trettendeler", "fjortendeler", "femtendeler", "sekstendeler",
          "syttendeler", "attendeler", "nittendeler"
     ]
