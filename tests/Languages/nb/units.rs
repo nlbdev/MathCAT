@@ -1579,8 +1579,8 @@ fn derived_unit_farad_base_expansion() -> Result<()> {
             <mn>2</mn>
         </msup>
     </math>"#;
-    test("nb", "SimpleSpeak", expr, "farad er lik; kilo-gram opphøyd i minus 1; meter opphøyd i minus 2; sekund opphøyd i 4; ampere i andre")?;
-    test("nb", "ClearSpeak", expr, "farad er lik; kilo-gram opphøyd i minus 1; meter opphøyd i minus 2; sekund opphøyd i 4; ampere i andre")?;
+    test("nb", "SimpleSpeak", expr, "farad er lik; kilo-gram opphøyd i minus 1; meter opphøyd i minus 2; sekund i fjerde ampere i andre")?;
+    test("nb", "ClearSpeak", expr, "farad er lik; kilo-gram opphøyd i minus 1; meter opphøyd i minus 2; sekund i fjerde ampere i andre")?;
     return Ok(());
 }
 

@@ -29,7 +29,7 @@ fn cubed() -> Result<()> {
         let expr = "<math>
                         <msup> <mi>x</mi> <mn>4</mn> </msup>
                     </math>";
-        test("nb", "SimpleSpeak", expr, "x opphøyd i 4")?;
+        test("nb", "SimpleSpeak", expr, "x i fjerde")?;
         return Ok(());
 
     }
@@ -250,7 +250,7 @@ fn nested_expr_to_tenth() -> Result<()> {
       </msup>
       </mrow>
       </math>";
-  test("nb", "SimpleSpeak", expr, "3 opphøyd i 3 opphøyd i 10; slutt eksponent")?;
+  test("nb", "SimpleSpeak", expr, "3 opphøyd i 3 i tiende, slutt eksponent")?;
   return Ok(());
 
 }

@@ -169,18 +169,17 @@
   - T: "invers"      # phrase(the 'inverse' of f)
   - x: "*[1]"
 
-- name: function-squared-or-cubed
+- name: function-ordinal
   tag: power
   match:
-  - "*[2][self::m:mn][.='2' or .='3'] and"
+  - "*[2][self::m:mn][not(contains(., $DecimalSeparators)) and 1<=text() and text()<=20] and"
   - "following-sibling::*[1][self::m:mo][.='⁡']" #invisible function apply
   replace:
   - x: "*[1]"
   - bookmark: "*[2]/@id"
-  - test:
-      if: "*[2][.=2]"
-      then: [T: "i andre"]      # phrase(5 'squared' equals 25)
-      else: [T: "i tredje"]      # phrase(5 'cubed' equals 125)
+  - T: "i"      # phrase(25 equals 5 'squared')
+  - x: "ToOrdinal(*[2])"
+
 
 # The following element is invisible function application. Used for expressions like sin^n x.
 - name: function-power    # audit-ignore
@@ -195,40 +194,25 @@
   - pause: short
 
 # non-function rules for power
-- name: squared-or-cubed
+- name: ordinal-exponent
   tag: power
-  match: "*[2][self::m:mn][.='2' or .='3']"
+  match:
+  - "*[2][self::m:mn][not(contains(., $DecimalSeparators)) and 1<=text() and text()<=20]"
   replace:
   - x: "*[1]"
   - bookmark: "*[2]/@id"
-  - test:
-      if: "*[2][.=2]"
-      then: [T: "i andre"]      # phrase(5 'squared' equals 25)
-      else: [T: "i tredje"]      # phrase(5 'cubed' equals 125)
+  - T: "i"      # phrase(7 'squared' equals 49)
+  - x: "ToOrdinal(*[2])"
 
-- name: simple-integer    # audit-ignore
-  tag: power
-  match: "*[2][self::m:mn][not(contains(., $DecimalSeparators))]" # NORWEGIAN: Changed decimal point to $DecimalSeparators
-  replace:
-  - x: "*[1]"
-  - T: "opphøyd i"
-  - x: "*[2]"
-  - pause: short
-
-- name: simple-negative-integer   # audit-ignore
+# Merged: integer, negative integer and single-letter variable exponents.
+- name: simple-exponent    # audit-ignore
   tag: power
   match:
+  - "*[2][self::m:mn][not(contains(., $DecimalSeparators))] or"       # NORWEGIAN: Changed decimal point to $DecimalSeparators
   - "*[2][self::m:minus and count(*)=1 and"
-  - "     *[1][self::m:mn][not(contains(., $DecimalSeparators))]]" # NORWEGIAN: Changed decimal point to $DecimalSeparators
-  replace:
-  - x: "*[1]"
-  - T: "opphøyd i"
-  - x: "*[2]"
-  - pause: short
-
-- name: simple-var
-  tag: power
-  match: "*[2][self::m:mi][string-length(.)=1]"
+  - "     *[1][self::m:mn][not(contains(., $DecimalSeparators))]"
+  - "    ] or"
+  - "*[2][self::m:mi][string-length(.)=1]"
   replace:
   - x: "*[1]"
   - T: "opphøyd i"
